@@ -63,7 +63,6 @@ Displays YouTube Website
 * **Database Server** – stores data (e.g., PostgreSQL)
 * **Mail Server** – sends/receives emails
 * **Dns server** - converts domain name into IP address
-A **host** is any device connected to a network that can **send, receive, or store data**.
 
 <h1 style="color: red;">HOST</h1>
 
@@ -336,29 +335,8 @@ Because the internet has billions of devices, IPv4 addresses became limited, whi
 2001:0db8:85a3:0000:0000:8a2e:0370:7334
 ```
 
-## Why IPv6 Was Created
-
-### Problem with IPv4
-
-IPv4 provides about:
-
-```text
-4.3 Billion Addresses
-```
-
-With billions of:
-
-* Phones
-* Laptops
-* Servers
-* Smart TVs
-* IoT Devices
-
-IPv4 addresses started running out.
-
 ---
 
-### Solution: IPv6
 
 IPv6 uses **128 bits** instead of 32 bits.
 
@@ -456,95 +434,94 @@ or
 
 It consists of **12 hexadecimal characters**.
 
-```
 
-## Real Example at Home
 
-Suppose your home has:
+# <h1 style="color: red;">HTTP(HyperText Transfer protocol)</h1>
 
-```text
-WiFi Router
-│
-├── Laptop
-├── Mobile
-└── Smart TV
-```
+It is the standard set of rules that web browsers and web servers use to communicate over the internet.Common HTTP Methods
 
-All devices have different MAC addresses:
+## common method in HTTP
 
-```text
-Laptop   → 00:11:22:33:44:55
-Mobile   → AA:BB:CC:DD:EE:FF
-Smart TV → 66:77:88:99:AA:BB
-```
+GET – Retrieve data .
 
-When the router sends data, it uses the MAC address to know:
+POST – Create New  data  .
 
-```text
-Send this data to Laptop
-NOT Mobile
-NOT Smart TV
-```
+PUT – Update existing data.
+
+DELETE – Remove data. 
+
+PATCH - Particially update the Existing data
+
+# <h1 style="color: red;">TCP (Transmission Control Protocol)</h1>
+
+
+It is one of the main protocols of the Internet that ensures **reliable communication between devices**.
 
 ---
 
-## Simple Flow
-
-When you open YouTube:
+## TCP 3-Way Handshake
 
 ```text
-Step 1:
-Laptop asks Router
+Client                                  Server
+  |                                      |
+  | ----------- SYN -------->            |   ① Step 1
+  |                                      |   "Can I connect?"
+  | <------ SYN + ACK ------             |   ② Step 2
+  |                                      |   "Yes, I agree"
+  | ----------- ACK -------->            |   ③ Step 3
+  |                                      |
+  | ======= Connection Established ===== |
+  ```
 
-Step 2:
-Router identifies Laptop by MAC Address
+# <h1 style="color: red;">TLS (Transport Layer Security)</h1>
 
-Step 3:
-Router sends data back to Laptop
-```
-
-```text
-Laptop
-(MAC: 00:11:22:33:44:55)
-         ▲
-         │
-         │ Data
-         │
-Router
-```
-
----
-
-## Easy Way to Remember
+Transport Layer Security (TLS) is a security protocol used to encrypt communication between a client  and a server .
 
 ```text
-IP Address
-=
-Where is the device?
-
-MAC Address
-=
-Which device is it?
+Client (Browser)                          Server
+     |                                      |
+     | ----------- Client Hello --------->  |
+     |   (supported ciphers, TLS version)   |
+     |                                      |
+     | <---------- Server Hello ----------  |
+     |   ( + certificate)                   |
+     |                                      |
+     | ---- Certificate Verification -----> |
+     |   (checks CA trust)                  |
+     |                                      |
+     | <------  Key Exchange ------- >      |     
+     |                                      | 
+     |                                      |
+     |                                      |
+     | -------- Finished  ----------->      |
+     | <------------ Finished  -------->    |
+     |                                      |
+     | ===== Secure TLS Connection ======== | 
 ```
+# <h1 style="color: red;">Load Balancer </h1> 
 
-### Example
+A Load Balancer is a system that distributes incoming traffic across multiple servers so that no single server gets overloaded.
 
-```text
-IP Address  : 192.168.1.10
-MAC Address : 00:11:22:33:44:55
-```
 
-* IP → Finds the laptop on the network.
-* MAC → Confirms it is *that specific laptop*.
+## METHODS IN LOAD BALANCER
 
----
+### Round Robin
 
-## One-Line Memory Trick
+Sends requests one by one to each server
 
-```text
-IP Address  = Device Location
-MAC Address = Device Identity
-```
+Server 1 → Server 2 → Server 3 → repeat
+
+### Least Connections
+
+Sends traffic to server with fewest active users
+
+### IP Hash
+
+Uses client IP to decide server
+
+### Weighted Load Balancing
+
+Some servers get more traffic based on capacity
 
 
 <h1 style="color: red;" align="center">CLIENT-SERVER COMMUNICATION</h1>
@@ -623,7 +600,7 @@ MAC Address = Device Identity
 ```
 <h1 align="center" style="color:red;">WEB REQUEST LIFECYCLE</h1>
 <p align="center">
-  <img src="./images/life_cycle.png" alt="Logo">
+  <img src="./images/image(2).png" alt="Logo">
 </p>
 
 
